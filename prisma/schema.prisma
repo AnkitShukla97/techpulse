@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Bookmark {
+  id          String   @id @default(cuid())
+  articleId   String
+  userId      String
+  title       String
+  description String?
+  url         String
+  source      String
+  publishedAt String
+  category    String
+  createdAt   DateTime @default(now())
+
+  @@unique([articleId, userId])
+  @@index([userId])
+}
+
+model ReadEvent {
+  id        String   @id @default(cuid())
+  articleId String
+  userId    String
+  category  String
+  readAt    DateTime @default(now())
+
+  @@index([userId])
+  @@index([userId, readAt])
+}
